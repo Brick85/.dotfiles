@@ -77,20 +77,10 @@ def create_window(project, window, docker_cmd):
 
     fill_pane(f"{project}:{window_id}.0", window["panes"][0], docker_cmd)
 
-    if len(window["panes"]) == 2:
+    if len(window["panes"]) >= 2:
         os.system(f"tmux split-window -t {project}:{window_id}.0 -h")
         os.system(f"tmux resize-pane -t {project}:{window_id}.1 -x 50")
         fill_pane(f"{project}:{window_id}.1", window["panes"][1], docker_cmd)
-
-    else:
-        os.system(f"tmux split-window -t {project}:{window_id}.0 -h")
-        os.system(f"tmux resize-pane -t {project}:{window_id}.1 -x 50")
-        fill_pane(f"{project}:{window_id}.1", window["panes"][1], docker_cmd)
-        # fill_pane(f"{project}:{window_id}.1", window["panes"][2])
-
-        # os.system(f"tmux split-window -t {project}:{window_id}.0 -v")
-        # os.system(f"tmux resize-pane -t {project}:{window_id}.1 -y 20")
-        # fill_pane(f"{project}:{window_id}.1", window["panes"][1])
 
         if len(window["panes"]) > 2:
             current_pane = 1

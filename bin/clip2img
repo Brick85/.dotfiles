@@ -1,0 +1,47 @@
+#!/bin/bash
+# clip2img - Save Windows clipboard image to a file from WSL
+# Usage: clip2img [output_path]
+
+OUTPUT="${1:-/tmp/clipboard_$(date +%s).png}"
+WIN_OUTPUT=$(wslpath -w "$OUTPUT")
+
+RESULT=$(powershell.exe -NoProfile -command "
+  Add-Type -AssemblyName System.Windows.Forms
+  \$cb = [System.Windows.Forms.Clipboard]::GetDataObject()
+
+  # Try PNG format (Win+Shift+S, browsers, most modern apps)
+  if (\$cb.GetDataPresent('PNG')) {
+    \$stream = \$cb.GetData('PNG')
+    \$bytes = New-Object byte[] \$stream.Length
+    \$stream.Read(\$bytes, 0, \$stream.Length) | Out-Null
+    [System.IO.File]::WriteAllBytes('$WIN_OUTPUT', \$bytes)
+    Write-Host 'OK'
+  }
+  # Try standard bitmap (older apps, PrintScreen)
+  elseif (\$cb.GetDataPresent([System.Windows.Forms.DataFormats]::Bitmap)) {
+    \$img = \$cb.GetData([System.Windows.Forms.DataFormats]::Bitmap)
+    \$img.Save('$WIN_OUTPUT')
+    Write-Host 'OK'
+  }
+  # Try file drop (image file copied in Explorer)
+  elseif (\$cb.GetDataPresent([System.Windows.Forms.DataFormats]::FileDrop)) {
+    \$files = \$cb.GetData([System.Windows.Forms.DataFormats]::FileDrop)
+    \$ext = [System.IO.Path]::GetExtension(\$files[0]).ToLower()
+    if (\$ext -match '\.(png|jpg|jpeg|gif|bmp|webp)') {
+      Copy-Item \$files[0] '$WIN_OUTPUT'
+      Write-Host 'OK'
+    } else {
+      Write-Host 'NO_IMAGE'
+    }
+  }
+  else {
+    Write-Host 'NO_IMAGE'
+  }
+" 2>&1)
+
+if echo "$RESULT" | grep -q "OK"; then
+  echo "$OUTPUT"
+else
+  echo "No image found in Windows clipboard" >&2
+  exit 1
+fi

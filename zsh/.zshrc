@@ -104,6 +104,8 @@ source $ZSH/oh-my-zsh.sh
 # else
 #   export EDITOR='mvim'
 # fi
+# export EDITOR="vim"
+export EDITOR="~/.dotfiles/bin/editor-vim.sh"
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -121,3 +123,11 @@ unsetopt share_history
 
 alias cdp='source cmd_cdp'
 alias ll="ls -la"
+
+if [[ -f ~/.keys.zsh ]]; then
+  source ~/.keys.zsh
+fi
+
+# playwright-cli: always use global config (sets default window size 1366x1024)
+export PLAYWRIGHT_MCP_CONFIG=~/.playwright/cli.config.json
+export PATH="/usr/local/go/bin:$PATH"
