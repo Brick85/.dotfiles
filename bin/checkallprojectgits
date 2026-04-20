@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # check-git-clean-and-synced.sh
 # Usage: ./check-git-clean-and-synced.sh [root_dir] [maxdepth]
-# Defaults: root_dir="$HOME/projects", maxdepth=3
+# Defaults: root_dir="$HOME/projects", maxdepth=2
 #
-# find ~/projects/ -maxdepth 3 -type d -name ".git"
+# find ~/projects/ -maxdepth 2 -type d -name ".git"
 
 set -euo pipefail
 
 ROOT="$HOME/projects"
-MAXDEPTH="3"
+MAXDEPTH="2"
 
 if ! command -v git >/dev/null 2>&1; then
   echo "git not found in PATH" >&2
