@@ -104,8 +104,8 @@ source $ZSH/oh-my-zsh.sh
 # else
 #   export EDITOR='mvim'
 # fi
-# export EDITOR="vim"
-export EDITOR="~/.dotfiles/bin/editor-vim.sh"
+export EDITOR="vim"
+# export EDITOR="~/.dotfiles/bin/editor-vim.sh"
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -131,3 +131,15 @@ fi
 # playwright-cli: always use global config (sets default window size 1366x1024)
 export PLAYWRIGHT_MCP_CONFIG=~/.playwright/cli.config.json
 export PATH="/usr/local/go/bin:$PATH"
+
+cc() {
+  local project_key
+  project_key=$(pwd | sed 's|/|-|g')
+  local project_dir="$HOME/.claude/projects/${project_key}"
+  if [[ -d "$project_dir" ]] && ls "$project_dir"/*.jsonl &>/dev/null; then
+    claude --dangerously-skip-permissions -r "$@"
+  else
+    claude --dangerously-skip-permissions "$@"
+  fi
+}
+alias ccn='claude --dangerously-skip-permissions'

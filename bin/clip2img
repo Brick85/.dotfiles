@@ -5,7 +5,7 @@
 OUTPUT="${1:-/tmp/clipboard_$(date +%s).png}"
 WIN_OUTPUT=$(wslpath -w "$OUTPUT")
 
-RESULT=$(powershell.exe -NoProfile -command "
+RESULT=$(/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -command "
   Add-Type -AssemblyName System.Windows.Forms
   \$cb = [System.Windows.Forms.Clipboard]::GetDataObject()
 

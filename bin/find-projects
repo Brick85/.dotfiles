@@ -7,10 +7,7 @@ def main():
     projects = os.listdir(os.path.expanduser("~/projects"))
     for project in projects:
         project_path = os.path.join(os.path.expanduser("~/projects"), project)
-        subdir = os.path.join(project_path, project)
-        if os.path.isdir(subdir):
-            print(subdir)
-        else:
+        if os.path.isdir(project_path):
             print(project_path)
     print(os.path.expanduser("~/.config/nvim"))
 
