@@ -1,4 +1,6 @@
 # ~/.bashrc
+[ -r ~/.shellenv ] && . ~/.shellenv
+
 case $- in *i*) ;; *) return ;; esac
 
 export PATH="$HOME/.dotfiles/bin:$HOME/.local/bin:$HOME/bin:/usr/local/go/bin:$HOME/.deno/bin:$PATH"
