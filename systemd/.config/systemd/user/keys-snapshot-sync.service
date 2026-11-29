@@ -1,0 +1,7 @@
+[Unit]
+Description=Fetch the latest encrypted keys snapshot (off-site restore kit)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/keys snapshot sync
