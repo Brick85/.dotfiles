@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+# Fullscreen clock "screensaver" for xss-lock's --notifier slot.
+#
+# xss-lock starts this when the X screen saver activates (xset s TIMEOUT) and
+# kills it with SIGHUP on user activity (screensaver cancelled, no lock) or
+# SIGTERM when the locker (qlock) starts. So it appears at the idle timeout,
+# shows the time centered, and vanishes on its own the moment you touch the
+# machine or the screen locks. Moving the mouse / a keypress needs no password.
+
+exec kitty \
+    --title qsaver \
+    --start-as fullscreen \
+    --override background='#000000' \
+    --override foreground='#5b6b7a' \
+    --override cursor_blink_interval=0 \
+    sh -c '
+        tput civis 2>/dev/null
+        trap "tput cnorm 2>/dev/null; exit 0" INT TERM HUP
+        while :; do
+            cols=$(tput cols); rows=$(tput lines)
+            art=$(date "+%H:%M" | figlet -c -w "$cols" -f big)
+            artlines=$(printf "%s\n" "$art" | wc -l)
+            pad=$(( (rows - artlines) / 2 )); [ "$pad" -lt 0 ] && pad=0
+            clear
+            i=0; while [ "$i" -lt "$pad" ]; do printf "\n"; i=$((i + 1)); done
+            printf "%s\n" "$art"
+            sleep 1
+        done
+    '

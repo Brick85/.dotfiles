@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Grace-period warning for xss-lock, shown before the screen locks.
+#
+# xss-lock starts this when the screen saver activates (xset s TIMEOUT) and
+# kills it with SIGHUP on user activity (lock cancelled) or SIGTERM when the
+# locker starts - so the bar disappears on its own. Moving the mouse or
+# pressing a key during this window keeps the session unlocked, no password.
+#
+# No notification daemon is installed, so use i3-nagbar (ships with i3). If you
+# later install dunst/mako, you can swap the line below for:
+#   exec notify-send -u critical -t 30000 "Locking screen" "$msg"; exec sleep infinity
+
+msg="Screen locks in 30s - move the mouse or press a key to stay unlocked"
+
+exec i3-nagbar -t warning -m "$msg"
