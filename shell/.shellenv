@@ -1,5 +1,15 @@
-# Environment for bash, zsh and GUI launchers. Secrets live in ~/.secrets/keys.sh.
-[ -r ~/.secrets/keys.sh ] && . ~/.secrets/keys.sh
+# Environment for bash, zsh and GUI launchers.
+# Secrets: ~/.secrets/env/*.env (plain KEY=value); file secrets sit in ~/.secrets
+# and are announced as KEY_<NAME>_FILE in ~/.secrets/env/files.env.
+secrets_reload() {
+  set -a
+  for _env in "$HOME"/.secrets/env/*.env; do
+    [ -r "$_env" ] && . "$_env"
+  done
+  set +a
+  unset _env
+}
+secrets_reload
 
 export WGPU_DISABLE=1
 export NODE_EXTRA_CA_CERTS="$HOME/projects/0nginx/certs/ca.crt"
