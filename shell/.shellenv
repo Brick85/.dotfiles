@@ -11,6 +11,11 @@ secrets_reload() {
 }
 secrets_reload
 
+# Fetch the latest keys from keys.qwe.lv, then reload them into this shell.
+secrets_pull() {
+  keys pull && secrets_reload
+}
+
 export WGPU_DISABLE=1
 export NODE_EXTRA_CA_CERTS="$HOME/projects/0nginx/certs/ca.crt"
 export DEPLOY_SERVER_ALIAS=xeon
