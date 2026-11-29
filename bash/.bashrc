@@ -2,6 +2,8 @@
 [ -r ~/.shellenv ] && . ~/.shellenv
 
 case $- in *i*) ;; *) return ;; esac
+[[ -n ${__bashrc_loaded-} ]] && return
+__bashrc_loaded=1
 
 export PATH="$HOME/.dotfiles/bin:$HOME/.local/bin:$HOME/bin:/usr/local/go/bin:$HOME/.deno/bin:$PATH"
 export EDITOR=vim
@@ -36,7 +38,10 @@ cc() {
 }
 
 eval "$(zoxide init bash)"
-[[ -f /usr/share/doc/fzf/examples/key-bindings.bash ]] && . /usr/share/doc/fzf/examples/key-bindings.bash
+for f in /usr/share/fzf/key-bindings.bash /usr/share/doc/fzf/examples/key-bindings.bash; do
+  [[ -f $f ]] && . "$f" && break
+done
+unset f
 [[ -f ~/.deno/env ]] && . ~/.deno/env
 
 # Prompt: red * if dirty, green [branch], cyan [cwd], bold $
