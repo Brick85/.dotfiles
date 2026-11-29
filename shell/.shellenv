@@ -1,0 +1,26 @@
+# Environment for bash, zsh and GUI launchers. Secrets live in ~/.secrets/keys.sh.
+[ -r ~/.secrets/keys.sh ] && . ~/.secrets/keys.sh
+
+export WGPU_DISABLE=1
+export NODE_EXTRA_CA_CERTS="$HOME/projects/0nginx/certs/ca.crt"
+export DEPLOY_SERVER_ALIAS=xeon
+export COMPOSE_ANSI=never
+
+if [ -d /mnt/wslg/runtime-dir ]; then
+  # Mesa picks the wrong adapter by default (Intel/virtual displays): black windows
+  export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+
+  # WSLg sets XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir, which is mode 0777 without
+  # the sticky bit. Claude Code refuses to put its cross-session messaging
+  # sockets under a world-writable directory, so point XDG_RUNTIME_DIR at a
+  # private 0700 dir and link WSLg's sockets into it.
+  export XDG_RUNTIME_DIR="/tmp/xdg-runtime-$(id -u)"
+  if [ ! -e "$XDG_RUNTIME_DIR/wayland-0" ]; then
+    mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+    for _link in wayland-0 wayland-0.lock pulse dconf; do
+      [ -e "/mnt/wslg/runtime-dir/$_link" ] &&
+        ln -sfn "/mnt/wslg/runtime-dir/$_link" "$XDG_RUNTIME_DIR/$_link"
+    done
+    unset _link
+  fi
+fi
