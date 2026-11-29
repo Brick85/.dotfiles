@@ -16,7 +16,7 @@ shopt -s histappend checkwinsize
 
 set -o vi
 
-[[ -f /usr/share/bash-completion/bash_completion ]] && . /usr/share/bash-completion/bash_completion
+[[ -z ${BASH_COMPLETION_VERSINFO-} && -f /usr/share/bash-completion/bash_completion ]] && . /usr/share/bash-completion/bash_completion
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
