@@ -1,0 +1,6 @@
+#!/bin/sh
+# Open a URL or file in the Windows default app (used by kitty under WSLg).
+case "$1" in
+  http://*|https://*|mailto:*) exec explorer.exe "$1" ;;
+  *) exec explorer.exe "$(wslpath -w "$1")" ;;
+esac
