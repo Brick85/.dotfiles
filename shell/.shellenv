@@ -22,6 +22,9 @@ export DEPLOY_SERVER_ALIAS=xeon
 export COMPOSE_ANSI=never
 
 if [ -d /mnt/wslg/runtime-dir ]; then
+  # Open links in the Windows browser, not WSLg Linux Chrome
+  export BROWSER="$HOME/.dotfiles/bin/winbrowser"
+
   # Mesa picks the wrong adapter by default (Intel/virtual displays): black windows
   export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
 

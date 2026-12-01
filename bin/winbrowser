@@ -1,0 +1,20 @@
+#!/bin/sh
+# Open URLs and files in the Windows default app from WSL.
+# Used as $BROWSER and as kitty's open_url_with under WSLg.
+for arg in "$@"; do
+  case "$arg" in
+    file://*)
+      path=${arg#file://}
+      path=/${path#*/}
+      path=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.unquote(sys.argv[1]))' "$path")
+      (cd /mnt/c && explorer.exe "$(wslpath -w "$path")")
+      ;;
+    *://*|mailto:*)
+      (cd /mnt/c && rundll32.exe url.dll,FileProtocolHandler "$arg")
+      ;;
+    *)
+      win=$(wslpath -aw "$arg") || continue
+      (cd /mnt/c && explorer.exe "$win")
+      ;;
+  esac
+done
